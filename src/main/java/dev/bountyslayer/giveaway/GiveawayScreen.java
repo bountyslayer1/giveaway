@@ -25,7 +25,7 @@ public final class GiveawayScreen extends Screen {
         int left = (this.width - panelWidth) / 2;
         int colWidth = (panelWidth - 34) / 2;
         int right = left + colWidth + 24;
-        int top = Math.max(34, (this.height - 310) / 2);
+        int top = Math.max(12, (this.height - 350) / 2);
 
         titleBox = field(left + 12, top + 38, colWidth, "Giveaway title", data.title);
         prizeBox = field(right, top + 38, colWidth, "Prize / item", data.prize);
@@ -48,14 +48,22 @@ public final class GiveawayScreen extends Screen {
             data.save();
         }).bounds(right, top + 188, colWidth, 20).build());
 
+        addRenderableWidget(Button.builder(Component.literal("Remove last"), b -> {
+            if (!data.entrants.isEmpty()) {
+                String removed = data.entrants.remove(data.entrants.size() - 1);
+                data.winner = "";
+                data.status = "Removed " + removed;
+                data.save();
+            }
+        }).bounds(left + 12, top + 216, colWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Clear entrants"), b -> {
             data.entrants.clear();
             data.winner = "";
             data.status = "Entrant list cleared.";
             data.save();
-        }).bounds(left + 12, top + 216, colWidth, 20).build());
+        }).bounds(right, top + 216, colWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
-                .bounds(right, top + 216, colWidth, 20).build());
+                .bounds(left + 12, top + 244, panelWidth - 24, 20).build());
     }
 
     private EditBox field(int x, int y, int width, String hint, String value) {
@@ -86,27 +94,36 @@ public final class GiveawayScreen extends Screen {
 
         int panelWidth = Math.min(430, this.width - 24);
         int left = (this.width - panelWidth) / 2;
-        int top = Math.max(34, (this.height - 310) / 2);
+        int top = Math.max(12, (this.height - 350) / 2);
 
         // Layered panels create a raised, voxel-like 3D menu appearance.
-        graphics.fill(left + 5, top + 6, left + panelWidth + 5, top + 282, 0xFF080D18);
-        graphics.fill(left, top, left + panelWidth, top + 276, 0xFF18243A);
-        graphics.fill(left + 3, top + 3, left + panelWidth - 3, top + 273, 0xFF263B5C);
-        graphics.fill(left + 7, top + 7, left + panelWidth - 7, top + 269, 0xFF111B2B);
+        graphics.fill(left + 5, top + 6, left + panelWidth + 5, top + 336, 0xFF080D18);
+        graphics.fill(left, top, left + panelWidth, top + 330, 0xFF18243A);
+        graphics.fill(left + 3, top + 3, left + panelWidth - 3, top + 327, 0xFF263B5C);
+        graphics.fill(left + 7, top + 7, left + panelWidth - 7, top + 323, 0xFF111B2B);
         graphics.fill(left + 7, top + 7, left + panelWidth - 7, top + 34, 0xFF355B89);
 
         graphics.text(this.font, "GIVEAWAY MANAGER", left + 16, top + 16, 0xFFFFFFFF, true);
-        graphics.text(this.font, "DETAILS", left + 12, top + 27, 0xFFBBD8FF, true);
         graphics.text(this.font, "TITLE", left + 12, top + 29, 0xFFE6F0FF, true);
         graphics.text(this.font, "PRIZE", left + (panelWidth / 2) + 8, top + 29, 0xFFE6F0FF, true);
         graphics.text(this.font, "DESCRIPTION", left + 12, top + 83, 0xFFE6F0FF, true);
         graphics.text(this.font, "HOST", left + (panelWidth / 2) + 8, top + 83, 0xFFE6F0FF, true);
-        graphics.text(this.font, "ENTRANTS  (" + data.entrants.size() + ")", left + 12, top + 151, 0xFFE6F0FF, true);
+        graphics.text(this.font, "ENTRANTS (" + data.entrants.size() + ")", left + 12, top + 151, 0xFFE6F0FF, true);
+
+        StringBuilder names = new StringBuilder();
+        int shown = Math.min(4, data.entrants.size());
+        for (int i = 0; i < shown; i++) {
+            if (i > 0) names.append(", ");
+            names.append(data.entrants.get(i));
+        }
+        if (data.entrants.size() > shown) names.append(" ... +").append(data.entrants.size() - shown);
+        if (names.length() == 0) names.append("No entrants added yet.");
+        graphics.text(this.font, names.toString(), left + 12, top + 272, 0xFFB8C9DE, true);
 
         String winnerLine = data.winner == null || data.winner.isBlank()
                 ? "Winner: not drawn yet" : "WINNER: " + data.winner;
-        graphics.text(this.font, winnerLine, left + 12, top + 248, 0xFFFFD76A, true);
-        graphics.text(this.font, data.status, left + 12, top + 261, 0xFFB8C9DE, true);
+        graphics.text(this.font, winnerLine, left + 12, top + 292, 0xFFFFD76A, true);
+        graphics.text(this.font, data.status, left + 12, top + 310, 0xFFB8C9DE, true);
 
         super.extractRenderState(graphics, mouseX, mouseY, delta);
     }

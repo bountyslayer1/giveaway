@@ -19,7 +19,7 @@ public final class GiveawayData {
     public String prize = "Add your prize here";
     public String description = "Enter below to join!";
     public String host = "";
-    public final List<String> entrants = new ArrayList<>();
+    public List<String> entrants = new ArrayList<>();
     public String winner = "";
     public String status = "Ready";
 
@@ -30,11 +30,17 @@ public final class GiveawayData {
             try {
                 GiveawayData loaded = GSON.fromJson(Files.readString(FILE), GiveawayData.class);
                 if (loaded != null) {
-                    if (loaded.entrants == null) return new GiveawayData();
+                    if (loaded.entrants == null) loaded.entrants = new ArrayList<>();
+                    if (loaded.title == null) loaded.title = "Giveaway";
+                    if (loaded.prize == null) loaded.prize = "";
+                    if (loaded.description == null) loaded.description = "";
+                    if (loaded.host == null) loaded.host = "";
+                    if (loaded.winner == null) loaded.winner = "";
+                    if (loaded.status == null) loaded.status = "Ready";
                     return loaded;
                 }
             } catch (Exception ignored) {
-                // Keep a clean default config if the file is damaged.
+                // Use defaults if the config cannot be read.
             }
         }
         GiveawayData fresh = new GiveawayData();
@@ -59,16 +65,6 @@ public final class GiveawayData {
         status = "Added " + cleaned;
         save();
         return true;
-    }
-
-    public boolean removeEntrant(String name) {
-        boolean removed = entrants.removeIf(p -> p.equalsIgnoreCase(name));
-        if (removed) {
-            winner = "";
-            status = "Removed " + name;
-            save();
-        }
-        return removed;
     }
 
     public String drawWinner() {

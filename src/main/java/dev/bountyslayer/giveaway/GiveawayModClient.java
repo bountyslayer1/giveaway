@@ -19,7 +19,7 @@ public final class GiveawayModClient implements ClientModInitializer {
         openMenu = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.giveaway.open",
                 InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_RIGHT_SHIFT,
+                InputConstants.KEY_RSHIFT,
                 CATEGORY
         ));
 

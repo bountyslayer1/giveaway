@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "giveaway",
+  "version": "${version}",
+  "name": "Giveaway Manager",
+  "description": "A client-side giveaway organizer with an editable menu, entrant list, announcement helper, and random winner picker.",
+  "authors": ["bountyslayer1"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.bountyslayer.giveaway.GiveawayModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "fabric-api": ">=0.161.0"
+  }
+}

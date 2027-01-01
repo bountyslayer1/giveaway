@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "stepworld",
+  "version": "${version}",
+  "name": "Step World",
+  "description": "A singleplayer world that disappears behind you and restores columns as you walk.",
+  "authors": ["bountyslayer1"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.bountyslayer.stepworld.StepWorld"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.170.0"
+  }
+}

@@ -1,4 +1,4 @@
-name: Build Fabric mod
+name: Build Minecraft mods
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-step-world:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -18,15 +18,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Set up Gradle 9.6
+      - name: Set up Gradle 9.9.4
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.6.0'
-      - name: Build mod
+          gradle-version: '9.9.4'
+      - name: Build Step World
+        working-directory: step-world
         run: gradle build
-      - name: Upload mod JAR
+      - name: Upload Step World JAR
         uses: actions/upload-artifact@v4
         with:
-          name: giveaway-mod
-          path: build/libs/*.jar
+          name: stepworld-mod
+          path: step-world/build/libs/*.jar
           if-no-files-found: error

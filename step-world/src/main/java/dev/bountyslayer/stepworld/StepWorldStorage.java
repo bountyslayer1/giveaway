@@ -103,8 +103,6 @@ final class StepWorldStorage {
                 output.writeInt(MAGIC);
                 output.writeInt(world.getMinY());
                 output.writeInt(world.getMaxY());
-                var properties = world.getBlockState(new BlockPos(x, world.getMinY(), z))
-                        .getBlock().getStateDefinition().getProperties();
                 int count = 0;
                 for (int y = world.getMinY(); y < world.getMaxY(); y++) {
                     BlockPos pos = new BlockPos(x, y, z);
@@ -168,7 +166,7 @@ final class StepWorldStorage {
             for (int i = 0; i < count; i++) {
                 int y = input.readInt();
                 Identifier id = Identifier.parse(input.readUTF());
-                Block block = BuiltInRegistries.BLOCK.get(id);
+                Block block = BuiltInRegistries.BLOCK.get(id).map(holder -> holder.value()).orElse(Blocks.AIR);
                 BlockState state = block.defaultBlockState();
                 int propertyCount = input.readInt();
                 if (propertyCount < 0 || propertyCount > 128) throw new IOException("Invalid property count");

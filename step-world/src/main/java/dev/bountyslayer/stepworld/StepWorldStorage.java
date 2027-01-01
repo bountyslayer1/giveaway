@@ -2,7 +2,7 @@ package dev.bountyslayer.stepworld;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -23,18 +23,15 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 final class StepWorldStorage {
     private static final int MAGIC = 0x53545731; // STW1
-    private final Path root;
     private final Path columns;
     private final Path chunks;
     private final Path activeFile;
 
     StepWorldStorage(Path root) throws IOException {
-        this.root = root;
         this.columns = root.resolve("columns");
         this.chunks = root.resolve("chunks");
         this.activeFile = root.resolve("active.txt");
@@ -106,6 +103,8 @@ final class StepWorldStorage {
                 output.writeInt(MAGIC);
                 output.writeInt(world.getMinY());
                 output.writeInt(world.getMaxY());
+                var properties = world.getBlockState(new BlockPos(x, world.getMinY(), z))
+                        .getBlock().getStateDefinition().getProperties();
                 int count = 0;
                 for (int y = world.getMinY(); y < world.getMaxY(); y++) {
                     BlockPos pos = new BlockPos(x, y, z);
@@ -123,10 +122,11 @@ final class StepWorldStorage {
                             || world.getBlockEntity(pos) != null || state.hasBlockEntity()) continue;
                     output.writeInt(y);
                     output.writeUTF(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
-                    output.writeInt(state.getValues().size());
-                    for (Map.Entry<Property<?>, Comparable<?>> entry : state.getValues().entrySet()) {
-                        output.writeUTF(entry.getKey().getName());
-                        output.writeUTF(propertyValueName(entry.getKey(), entry.getValue()));
+                    var stateProperties = state.getBlock().getStateDefinition().getProperties();
+                    output.writeInt(stateProperties.size());
+                    for (Property<?> property : stateProperties) {
+                        output.writeUTF(property.getName());
+                        output.writeUTF(propertyValueName(property, getPropertyValue(state, property)));
                     }
                 }
             }
@@ -150,7 +150,7 @@ final class StepWorldStorage {
             BlockState state = saved.state();
             if (state.hasBlockEntity()) continue;
             AABB collision = state.getCollisionShape(world, pos).bounds().move(pos);
-            if (!collision.isEmpty() && collision.intersects(playerBounds)) continue;
+            if (collision.intersects(playerBounds)) continue;
             world.setBlock(pos, state, 3);
         }
         Files.writeString(restored, "done");
@@ -167,7 +167,7 @@ final class StepWorldStorage {
             if (count < 0 || count > 1_000_000) throw new IOException("Invalid column block count");
             for (int i = 0; i < count; i++) {
                 int y = input.readInt();
-                ResourceLocation id = ResourceLocation.parse(input.readUTF());
+                Identifier id = Identifier.parse(input.readUTF());
                 Block block = BuiltInRegistries.BLOCK.get(id);
                 BlockState state = block.defaultBlockState();
                 int propertyCount = input.readInt();
@@ -182,6 +182,15 @@ final class StepWorldStorage {
             }
         }
         return blocks;
+    }
+
+    private static Comparable<?> getPropertyValue(BlockState state, Property<?> property) {
+        return getPropertyValueUnchecked(state, property);
+    }
+
+    private static <T extends Comparable<T>> T getPropertyValueUnchecked(
+            BlockState state, Property<T> property) {
+        return state.getValue(property);
     }
 
     private static String propertyValueName(Property<?> property, Comparable<?> value) {

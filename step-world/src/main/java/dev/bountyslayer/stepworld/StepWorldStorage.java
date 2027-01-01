@@ -139,19 +139,24 @@ final class StepWorldStorage {
         List<SavedBlock> blocks = readColumn(file);
         blocks.sort(Comparator.comparingInt(SavedBlock::y).reversed());
         AABB playerBounds = player.getBoundingBox();
+        boolean collisionDeferred = false;
 
         // Restore from the top down. Never replace non-air blocks (including player
         // placements), block entities, or blocks whose collision would intersect the player.
+        // Collision-deferred blocks are retried after the player has moved clear.
         for (SavedBlock saved : blocks) {
             BlockPos pos = new BlockPos(x, saved.y(), z);
             if (!world.getBlockState(pos).isAir() || world.getBlockEntity(pos) != null) continue;
             BlockState state = saved.state();
             if (state.hasBlockEntity()) continue;
             AABB collision = state.getCollisionShape(world, pos).bounds().move(pos);
-            if (collision.intersects(playerBounds)) continue;
+            if (collision.intersects(playerBounds)) {
+                collisionDeferred = true;
+                continue;
+            }
             world.setBlock(pos, state, 3);
         }
-        Files.writeString(restored, "done");
+        if (!collisionDeferred) Files.writeString(restored, "done");
     }
 
     private List<SavedBlock> readColumn(Path file) throws IOException {

@@ -10,20 +10,13 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-
-import java.nio.file.Path;
-import java.util.Comparator;
-import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class StepWorld implements ModInitializer {
-    private static final String MOD_ID = "stepworld";
+    private static final Logger LOGGER = LoggerFactory.getLogger("stepworld");
     private static StepWorldStorage storage;
     private static boolean active;
 
@@ -31,7 +24,6 @@ public final class StepWorld implements ModInitializer {
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 registerCommands(dispatcher, registryAccess));
-
         ServerTickEvents.END_SERVER_TICK.register(StepWorld::tick);
     }
 
@@ -80,7 +72,7 @@ public final class StepWorld implements ModInitializer {
                         .resolve("stepworld"));
                 active = storage.loadActive();
             } catch (Exception exception) {
-                server.getLogger().error("[Step World] Could not load saved progress", exception);
+                LOGGER.error("[Step World] Could not load saved progress", exception);
                 return;
             }
         }
@@ -113,7 +105,7 @@ public final class StepWorld implements ModInitializer {
                 }
             }
         } catch (Exception exception) {
-            server.getLogger().error("[Step World] Tick failed; saved column data has been retained", exception);
+            LOGGER.error("[Step World] Tick failed; saved column data has been retained", exception);
         }
     }
 }

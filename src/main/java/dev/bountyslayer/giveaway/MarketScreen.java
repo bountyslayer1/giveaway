@@ -16,7 +16,7 @@ public final class MarketScreen extends Screen {
     @Override
     protected void init() {
         int w = Math.min(500, width - 24), x = (width - w) / 2;
-        int y = Math.max(12, (height - 330) / 2), half = (w - 36) / 2;
+        int y = Math.max(12, (height - 370) / 2), half = (w - 36) / 2;
         itemBox = field(x + 12, y + 48, w - 24, "Item name", "");
         quantityBox = field(x + 12, y + 88, half, "Quantity", "1");
         priceBox = field(x + 24 + half, y + 88, half, "Total price", "0");
@@ -46,9 +46,22 @@ public final class MarketScreen extends Screen {
             Minecraft.getInstance().keyboardHandler.setClipboard(data.sellCommandTemplate);
             data.status = "Template copied. No server command was sent.";
         }).bounds(x + 24 + half, y + 266, half, 22).build());
+        addRenderableWidget(Button.builder(Component.literal("Run configured /sell command"), b -> {
+            String command = data.sellCommandTemplate.trim();
+            if (command.startsWith("/")) command = command.substring(1);
+            if (command.isBlank()) {
+                data.status = "Set a sell template first.";
+            } else if (Minecraft.getInstance().player == null) {
+                data.status = "Join a server before running a sell command.";
+            } else {
+                Minecraft.getInstance().player.connection.sendCommand(command);
+                data.status = "Sell command sent. Check the server result.";
+            }
+            data.save();
+        }).bounds(x + 12, y + 296, half, 22).build());
         addRenderableWidget(Button.builder(Component.literal("Back to Giveaway Manager"),
                 b -> Minecraft.getInstance().setScreenAndShow(new GiveawayScreen()))
-                .bounds(x + 12, y + 296, w - 24, 22).build());
+                .bounds(x + 12, y + 326, w - 24, 22).build());
     }
 
     private EditBox field(int x, int y, int w, String hint, String value) {
@@ -67,10 +80,10 @@ public final class MarketScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         g.fill(0, 0, width, height, 0xC8000000);
         int w = Math.min(500, width - 24), x = (width - w) / 2;
-        int y = Math.max(12, (height - 330) / 2);
-        g.fill(x + 5, y + 6, x + w + 5, y + 332, 0xFF080D18);
-        g.fill(x, y, x + w, y + 326, 0xFF1C2D46);
-        g.fill(x + 5, y + 5, x + w - 5, y + 321, 0xFF101A2A);
+        int y = Math.max(12, (height - 370) / 2);
+        g.fill(x + 5, y + 6, x + w + 5, y + 372, 0xFF080D18);
+        g.fill(x, y, x + w, y + 366, 0xFF1C2D46);
+        g.fill(x + 5, y + 5, x + w - 5, y + 361, 0xFF101A2A);
         g.fill(x + 5, y + 5, x + w - 5, y + 34, 0xFF6A4B2B);
         g.text(font, "AUCTION HOUSE & ORDER TRACKER", x + 16, y + 16, 0xFFFFFFFF, true);
         g.text(font, "Saved market prices: " + data.prices.size(), x + 16, y + 214, 0xFFFFD18B, true);
@@ -80,7 +93,7 @@ public final class MarketScreen extends Screen {
             g.text(font, data.listingBatch.get(data.listingBatch.size() - 1 - i),
                     x + 16, y + 286 - (shown - 1 - i) * 13, 0xFFB8C9DE, false);
         }
-        g.text(font, "Templates are copied only; DonutSMP command syntax is not assumed.", x + 16, y + 310, 0xFF91A7C2, false);
+        g.text(font, "Templates are copied only; DonutSMP command syntax is not assumed.", x + 16, y + 350, 0xFF91A7C2, false);
         super.extractRenderState(g, mouseX, mouseY, delta);
     }
 }

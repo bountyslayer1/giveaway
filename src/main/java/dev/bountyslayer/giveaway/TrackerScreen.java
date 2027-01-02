@@ -29,7 +29,7 @@ public final class TrackerScreen extends Screen {
                     number(valueBox.getValue(), 0), noteBox.getValue());
         }).bounds(x + 12, y + 164, half, 22).build());
         addRenderableWidget(Button.builder(Component.literal("Record sale"), b -> {
-            data.recordSale(itemBox.getValue(), number(quantityBox.getValue(), 1),
+            data.recordSale(itemBox.getValue(), integer(quantityBox.getValue()),
                     number(valueBox.getValue(), 0), number(costBox.getValue(), 0), noteBox.getValue());
         }).bounds(x + 24 + half, y + 164, half, 22).build());
         addRenderableWidget(Button.builder(Component.literal("Back to Giveaway Manager"),

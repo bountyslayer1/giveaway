@@ -59,8 +59,8 @@ public final class MarketScreen extends Screen {
             }
             data.save();
         }).bounds(x + 12, y + 296, half, 22).build());
-        addRenderableWidget(Button.builder(Component.literal("Back to Giveaway Manager"),
-                b -> Minecraft.getInstance().setScreenAndShow(new GiveawayScreen()))
+        addRenderableWidget(Button.builder(Component.literal("Back to Tools"),
+                b -> Minecraft.getInstance().setScreenAndShow(new DashboardScreen()))
                 .bounds(x + 12, y + 326, w - 24, 22).build());
     }
 

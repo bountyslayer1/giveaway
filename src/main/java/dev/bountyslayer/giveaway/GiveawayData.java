@@ -20,6 +20,8 @@ public final class GiveawayData {
     public String title = "Weekend Giveaway";
     public String prize = "Add your prize here";
     public String description = "Enter below to join!";
+    public double prizeValue = 0;
+    public String duration = "24 hours";
     public String host = "";
     public List<String> entrants = new ArrayList<>();
     public String winner = "";
@@ -83,6 +85,7 @@ public final class GiveawayData {
                     if (loaded.title == null) loaded.title = "Giveaway";
                     if (loaded.prize == null) loaded.prize = "";
                     if (loaded.description == null) loaded.description = "";
+                    if (loaded.duration == null) loaded.duration = "24 hours";
                     if (loaded.host == null) loaded.host = "";
                     if (loaded.winner == null) loaded.winner = "";
                     if (loaded.status == null) loaded.status = "Ready";

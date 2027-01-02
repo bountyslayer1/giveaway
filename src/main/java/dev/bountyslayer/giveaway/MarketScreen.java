@@ -47,7 +47,7 @@ public final class MarketScreen extends Screen {
             data.status = "Template copied. No server command was sent.";
         }).bounds(x + 24 + half, y + 266, half, 22).build());
         addRenderableWidget(Button.builder(Component.literal("Back to Giveaway Manager"),
-                b -> Minecraft.getInstance().setScreen(new GiveawayScreen()))
+                b -> Minecraft.getInstance().setScreenAndShow(new GiveawayScreen()))
                 .bounds(x + 12, y + 296, w - 24, 22).build());
     }
 

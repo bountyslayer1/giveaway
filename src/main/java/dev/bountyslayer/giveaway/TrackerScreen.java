@@ -25,7 +25,7 @@ public final class TrackerScreen extends Screen {
         costBox = field(x + 12, y + 128, half, "Sale item cost (total)", "0");
         noteBox = field(x + 24 + half, y + 128, half, "Note (optional)", "");
         addRenderableWidget(Button.builder(Component.literal("Record giveaway expense"), b -> {
-            data.recordGiveaway(itemBox.getValue(), number(quantityBox.getValue(), 1),
+            data.recordGiveaway(itemBox.getValue(), integer(quantityBox.getValue()),
                     number(valueBox.getValue(), 0), noteBox.getValue());
         }).bounds(x + 12, y + 164, half, 22).build());
         addRenderableWidget(Button.builder(Component.literal("Record sale"), b -> {
@@ -46,6 +46,10 @@ public final class TrackerScreen extends Screen {
         return box;
     }
 
+    private static int integer(String text) {
+        try { return Math.max(1, Integer.parseInt(text.trim())); }
+        catch (Exception ignored) { return 1; }
+    }
     private static double number(String text, double fallback) {
         try { return Math.max(0, Double.parseDouble(text.trim())); }
         catch (Exception ignored) { return fallback; }

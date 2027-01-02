@@ -78,13 +78,13 @@ public final class MarketScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        g.fill(0, 0, width, height, 0xC8000000);
+        g.fill(0, 0, width, height, 0x55040A16);
         int w = Math.min(500, width - 24), x = (width - w) / 2;
         int y = Math.max(12, (height - 370) / 2);
-        g.fill(x + 5, y + 6, x + w + 5, y + 372, 0xFF080D18);
-        g.fill(x, y, x + w, y + 366, 0xFF1C2D46);
-        g.fill(x + 5, y + 5, x + w - 5, y + 361, 0xFF101A2A);
-        g.fill(x + 5, y + 5, x + w - 5, y + 34, 0xFF6A4B2B);
+        g.fill(x + 5, y + 6, x + w + 5, y + 372, 0xB9080D18);
+        g.fill(x, y, x + w, y + 366, 0xAA1C2D46);
+        g.fill(x + 5, y + 5, x + w - 5, y + 361, 0x88101A2A);
+        g.fill(x + 5, y + 5, x + w - 5, y + 34, 0xCC8B5D38);
         g.text(font, "AUCTION HOUSE & ORDER TRACKER", x + 16, y + 16, 0xFFFFFFFF, true);
         g.text(font, "Saved market prices: " + data.prices.size(), x + 16, y + 214, 0xFFFFD18B, true);
         g.text(font, "Batch items: " + data.listingBatch.size(), x + 16, y + 226, 0xFFB8C9DE, true);

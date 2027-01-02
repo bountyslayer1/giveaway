@@ -32,8 +32,8 @@ public final class TrackerScreen extends Screen {
             data.recordSale(itemBox.getValue(), integer(quantityBox.getValue()),
                     number(valueBox.getValue(), 0), number(costBox.getValue(), 0), noteBox.getValue());
         }).bounds(x + 24 + half, y + 164, half, 22).build());
-        addRenderableWidget(Button.builder(Component.literal("Back to Giveaway Manager"),
-                b -> Minecraft.getInstance().setScreenAndShow(new GiveawayScreen()))
+        addRenderableWidget(Button.builder(Component.literal("Back to Tools"),
+                b -> Minecraft.getInstance().setScreenAndShow(new DashboardScreen()))
                 .bounds(x + 12, y + 285, w - 24, 22).build());
     }
 

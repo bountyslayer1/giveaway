@@ -57,13 +57,13 @@ public final class TrackerScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        g.fill(0, 0, width, height, 0xC8000000);
+        g.fill(0, 0, width, height, 0x55040A16);
         int w = Math.min(500, width - 24), x = (width - w) / 2;
         int y = Math.max(12, (height - 330) / 2);
-        g.fill(x + 5, y + 6, x + w + 5, y + 320, 0xFF080D18);
-        g.fill(x, y, x + w, y + 314, 0xFF1C2D46);
-        g.fill(x + 5, y + 5, x + w - 5, y + 309, 0xFF101A2A);
-        g.fill(x + 5, y + 5, x + w - 5, y + 34, 0xFF355B89);
+        g.fill(x + 5, y + 6, x + w + 5, y + 320, 0xB9080D18);
+        g.fill(x, y, x + w, y + 314, 0xAA1C2D46);
+        g.fill(x + 5, y + 5, x + w - 5, y + 309, 0x88101A2A);
+        g.fill(x + 5, y + 5, x + w - 5, y + 34, 0xCC477DB5);
         g.text(font, "PROFIT & GIVEAWAY TRACKER", x + 16, y + 16, 0xFFFFFFFF, true);
         g.text(font, "Giveaway value: " + GiveawayData.money(data.giveawayTotal()), x + 16, y + 202, 0xFFFFC77D, true);
         g.text(font, "Sales revenue: " + GiveawayData.money(data.salesRevenue()), x + 16, y + 220, 0xFF8CE6B0, true);

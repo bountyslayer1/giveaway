@@ -63,10 +63,10 @@ public final class GiveawayScreen extends Screen {
             data.save();
         }).bounds(right, top + 216, colWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Profit tracker"), b ->
-                Minecraft.getInstance().setScreen(new TrackerScreen()))
+                Minecraft.getInstance().setScreenAndShow(new TrackerScreen()))
                 .bounds(left + 12, top + 244, colWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("AH / Orders"), b ->
-                Minecraft.getInstance().setScreen(new MarketScreen()))
+                Minecraft.getInstance().setScreenAndShow(new MarketScreen()))
                 .bounds(right, top + 244, colWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
                 .bounds(left + 12, top + 272, panelWidth - 24, 20).build());

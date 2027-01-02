@@ -90,7 +90,8 @@ public final class TrackerScreen extends Screen {
         g.fill(x + 5, y + 5, x + w - 5, y + 34, 0xCC477DB5);
         g.text(font, "PROFIT & GIVEAWAY TRACKER", x + 16, y + 16, 0xFFFFFFFF, true);
         g.text(font, "HOW TO USE: fill item + quantity + amounts, then choose a record button.", x + 16, y + 184 - scrollOffset, 0xFFE0EAF5, false);
-        g.text(font, "Giveaway: amount is value per item. Sale: revenue and total cost are both totals.", x + 16, y + 198 - scrollOffset, 0xFFB8C9DE, false);\n        g.text(font, "Giveaway value: " + GiveawayData.money(data.giveawayTotal()), x + 16, y + 220 - scrollOffset, 0xFFFFC77D, true);
+        g.text(font, "Giveaway: amount is value per item. Sale: revenue and total cost are both totals.", x + 16, y + 198 - scrollOffset, 0xFFB8C9DE, false);
+        g.text(font, "Giveaway value: " + GiveawayData.money(data.giveawayTotal()), x + 16, y + 220 - scrollOffset, 0xFFFFC77D, true);
         g.text(font, "Sales revenue: " + GiveawayData.money(data.salesRevenue()), x + 16, y + 238 - scrollOffset, 0xFF8CE6B0, true);
         g.text(font, "Item costs: " + GiveawayData.money(data.salesCost()), x + 16, y + 256 - scrollOffset, 0xFFE9B3A8, true);
         g.text(font, "NET: " + GiveawayData.money(data.netProfit()), x + 16, y + 274 - scrollOffset, 0xFFFFD76A, true);
